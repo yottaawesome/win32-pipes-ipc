@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="PipeProtocol/PipeProtocol.vcxproj" Id="e392c18b-9ecd-455d-960e-ea5824e8d533" />
+</Solution>
