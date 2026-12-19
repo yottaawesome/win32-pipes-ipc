@@ -12,6 +12,8 @@ IPC is essential to certain application architectures, such as privilege separat
 
 Visual Studio 2026 with the _Desktop development with C++ workload_ is required. Make sure MSVC AddressSanitizer is enabled in Visual Studio's individual components, as the debug builds are instrumented for memory safety. I use the preview MSVC build tools (installed via the MSVC Build Tools for x64/x86 (Preview) Visual Studio component), but this is just a personal preference of mine that isn't strictly necessary and can be disabled in the project settings if you wish to use the current mainline MSVC build tools.
 
+The core pipe and serialisation components are under [Pipes](https://github.com/yottaawesome/win32-pipes-ipc/tree/main/src/PipeProtocol/Ipc/Pipes). The main app runner is [PipeProtocolMainApp](https://github.com/yottaawesome/win32-pipes-ipc/blob/main/src/PipeProtocol/MainApp/PipeProtocolApp.ixx), and the actual pipe work is done by [PipeThread](https://github.com/yottaawesome/win32-pipes-ipc/blob/main/src/PipeProtocol/MainApp/PipeThread.ixx), which contains a bunch of tests.
+
 ## Discussion
 
 Win32 provides two pipe types: bytestream and message-based pipes. We're interested in message-based pipes here, as writes/reads are treated as individual units, which means we avoid needing to come up with a framing format to identify the beginning and end of messages. This considerably simplifies our task. We will also stick to serialising and deserialising trivially copyable types, or their collections, which means the arithmetic types and all trivially copyable structs. 
@@ -23,3 +25,7 @@ The case of variable-length messages is slightly more complicated. The same mess
 Another strategy is having some kind of delimiter. C-strings are terminated by a null '\0', and this could feasibly be used for automatically determining the length of a string in a message. However, care needs to be taken not to overrun the buffer in cases of malformed messages. This also doesn't work for variable-length fields of other types, such as a range of numbers where any number can be legally present.
 
 A further strategy is the use of a length specifier. In this case, each variable length field is accompanied by a length field, such as a four-byte unsigned value. These length fields can be grouped, or appear directly before the variable-length field as a prefix. During serialisation, the size of the variable is written out, and then read back on the receiving end. The vector or string (or other contiguous storage) can then be resized and the data `memcopy()`'d in. This strategy works well, but the deserialising end needs to take care to account for the underlying elements' size when copying the bytes (e.g. `wchar_t` is 2 bytes, but `char` is 1 byte). This is the strategy I've chosen to experiment with in this repo.
+
+## TODO
+
+Split the client-end of the pipe into a separate low-privilege process.
