@@ -32,4 +32,4 @@ Split the client-end of the pipe into a separate low-privilege process.
 
 ## AI usage
 
-The majority of the code here is hand-rolled, either for this repo or adapted from other repos. The main exceptions are the window layout components under [WindowLayout](https://github.com/yottaawesome/win32-pipes-ipc/tree/main/src/PipeProtocol/WindowLayout), which were almost exclusively AI generated for another repo. These have proven useful enough now that I've been incorporating them into other projects.
+The majority of the code here is hand-rolled, either for this repo or adapted from other repos. The main exceptions are the window layout components under [WindowLayout](https://github.com/yottaawesome/win32-pipes-ipc/tree/main/src/PipeProtocol/WindowLayout), which were almost exclusively AI generated for another repo. These have proven useful enough now that I've been incorporating them into other projects, as they allow me to specify responsive and resizable DPI-aware layouts for GUI windows.
