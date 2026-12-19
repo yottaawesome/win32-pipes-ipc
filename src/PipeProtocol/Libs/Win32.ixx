@@ -971,6 +971,7 @@ export namespace Win32
 			LeftButtonUp = WM_LBUTTONUP,
 			LeftButtonDown = WM_LBUTTONDOWN,
 			CtlColorStatic = WM_CTLCOLORSTATIC,
+			ContextMenu = WM_CONTEXTMENU,
 
 			UnhandledException = WM_APP + 1,
 			ReflectedCommand = WM_APP + 2,

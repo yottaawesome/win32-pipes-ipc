@@ -141,7 +141,7 @@ export namespace MainApp
 		std::optional<UI::TopLevelWindow> m_mainWindow;
 		std::optional<UI::Panel> m_panel;
 		std::optional<UI::TextControl> m_textControl;
-		std::optional<UI::EditControl> m_editControl;
+		std::optional<UI::EditControl<true>> m_editControl;
 		std::optional<PipeThread> m_pipeThread;
 	};
 }

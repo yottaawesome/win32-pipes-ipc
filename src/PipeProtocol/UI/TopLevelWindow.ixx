@@ -28,8 +28,8 @@ export namespace UI
 		Win32::DWORD Style = Win32::WindowStyles::OverlappedWindow | Win32::WindowStyles::Visible;
 		int X = 0;
 		int Y = 0;
-		int Width = 800;
-		int Height = 600;
+		int Width = 1280;
+		int Height = 720;
 		Win32::HMENU Menu = nullptr;
 		Callbacks WindowCallbacks;
 

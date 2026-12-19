@@ -31,6 +31,7 @@ export namespace UI
 		Win32::WindowMessages::Timer,
 		Win32::WindowMessages::SetFont,
 		Win32::WindowMessages::DpiChanged,
+		Win32::WindowMessages::ContextMenu,
 	};
 
 	struct WindowMessage

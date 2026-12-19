@@ -41,6 +41,7 @@ export namespace UI
 		}
 	};
 
+	template<bool VSuppressDefaultContextMenu>
 	class EditControl : public ControlWindow
 	{
 	public:
@@ -49,6 +50,12 @@ export namespace UI
 			if (not params.Parent)
 				throw Error::RuntimeError{ "EditControl must have a parent window" };
 			Initialize(static_cast<ControlCreateParams>(params));
+		}
+
+		auto HandleMessage(TypedWindowMessage<Win32::WindowMessages::ContextMenu> message) -> std::optional<Win32::LRESULT>
+			requires (VSuppressDefaultContextMenu)
+		{
+			return 0;
 		}
 
 		[[nodiscard]]
