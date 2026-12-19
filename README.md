@@ -8,6 +8,10 @@ Testing dependency-free serialisation/deserialisation strategies across message-
 
 IPC is essential to certain application architectures, such as privilege separation and broker patterns. Pipes are a natural choice for IPC in this case, as they allow for the sending of arbitrary data and messages between processes. In previous instances where I've had to apply pipes, I used JSON or protobuf as the underlying data interchange format, which required the introduction of third-party dependencies. The aim here is to experiment with serialisation/deserialisation with just Win32 and the standard C++ library, and avoid any third-part dependency.
 
+## Building and using
+
+Visual Studio 2026 with the _Desktop development with C++ workload_ is required. Make sure MSVC AddressSanitizer is enabled in Visual Studio's individual components, as the debug builds are instrumented for memory safety. I use the preview MSVC build tools (installed via the MSVC Build Tools for x64/x86 (Preview) Visual Studio component), but this is just a personal preference of mine that isn't strictly necessary and can be disabled in the project settings if you wish to use the current mainline MSVC build tools.
+
 ## Discussion
 
 Win32 provides two pipe types: bytestream and message-based pipes. We're interested in message-based pipes here, as writes/reads are treated as individual units, which means we avoid needing to come up with a framing format to identify the beginning and end of messages. This considerably simplifies our task. We will also stick to serialising and deserialising trivially copyable types, or their collections, which means the arithmetic types and all trivially copyable structs. 
