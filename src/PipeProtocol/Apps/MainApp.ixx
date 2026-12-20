@@ -29,8 +29,8 @@ export namespace PipeProtocol
 				}
 				else if (msg.message == Win32::WindowMessages::LogMessagesAvailable)
 				{
-					while (auto message = self.m_messageQueue.pop_front())
-						self.m_logViewer->AppendLine(*message);
+					self.m_logQueue.ForAllAndClear(
+						[&](const std::wstring& entry) { self.m_logViewer->AppendLine(entry); });
 				}
 				else
 				{
@@ -90,9 +90,9 @@ export namespace PipeProtocol
 			m_mainWindow->SetFontOnHierarchy(m_systemFont->GetFont());
 
 			m_pipeThread.emplace(
-				[this](std::wstring message)
+				[this](std::wstring entry)
 				{
-					m_messageQueue.emplace_back(std::move(message));
+					m_logQueue.emplace_back(std::move(entry));
 					Win32::PostMessageW(m_mainWindow->GetHwnd(), Win32::WindowMessages::LogMessagesAvailable, 0, 0);
 				});
 			m_pipeThread->Start();
@@ -125,7 +125,7 @@ export namespace PipeProtocol
 		}
 
 	private:
-		Async::ThreadSafeQueue<std::wstring> m_messageQueue;
+		Async::ThreadSafeQueue<std::wstring> m_logQueue;
 		std::optional<Fonts::SystemFont> m_systemFont;
 		std::optional<UI::TopLevelWindow> m_mainWindow;
 		std::optional<UI::Panel> m_panel;

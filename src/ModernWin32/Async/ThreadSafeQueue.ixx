@@ -103,6 +103,22 @@ export namespace Async
 			return m_hasItems.GetHandle();
 		}
 
+		[[nodiscard]]
+		auto get(this auto&& self) -> decltype(auto)
+		{
+			auto lock = ExclusiveLockScope{ self.m_mutex };
+			m_hasItems.Reset();
+			return std::forward<decltype(self)>(self).m_vector;
+		}
+
+		auto ForAllAndClear(auto&& callback) -> void
+		{
+			auto lock = ExclusiveLockScope{ m_mutex };
+			for (auto& item : m_vector)
+				callback(item);
+			m_vector.clear();
+			m_hasItems.Reset();
+		}
 	private:
 		void Move(ThreadSafeQueue& other)
 		{
