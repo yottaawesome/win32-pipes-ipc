@@ -3,5 +3,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="ModernWin32/ModernWin32.vcxproj" Id="45747b95-8c86-4c9d-9999-aade9a907298" />
   <Project Path="PipeProtocol/PipeProtocol.vcxproj" Id="e392c18b-9ecd-455d-960e-ea5824e8d533" />
 </Solution>

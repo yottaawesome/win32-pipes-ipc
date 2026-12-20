@@ -1,10 +1,7 @@
 export module PipeProtocol:MainApp.PipeThread;
 import std;
 import Win32;
-import :Error;
-import :Async;
-import :Ipc;
-import :Strings;
+import ModernWin32;
 
 export namespace MainApp
 {

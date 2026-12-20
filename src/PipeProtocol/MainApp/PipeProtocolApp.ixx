@@ -1,17 +1,12 @@
 export module PipeProtocol:MainApp.PipeProtocolApp;
 import std;
 import Win32;
-import :UI;
-import :Error;
-import :Fonts;
-import :Ipc;
-import :Async;
-import :WindowLayout;
+import ModernWin32;
 import :MainApp.PipeThread;
 
 export namespace MainApp
 {
-	class PipeProtocolApp
+	class PipeProtocolApp : public Apps::BaseApp
 	{
 	public:
 		PipeProtocolApp()
@@ -23,7 +18,7 @@ export namespace MainApp
 		auto operator=(PipeProtocolApp&&) -> PipeProtocolApp & = delete;
 
 	public:
-		auto Run() -> int
+		auto Run(this auto&& self) -> int
 		{
 			auto msg = Win32::MSG{};
 			while (auto result = Win32::GetMessageW(&msg, nullptr, 0, 0))
@@ -34,8 +29,8 @@ export namespace MainApp
 				}
 				else if (msg.message == Win32::WindowMessages::LogMessagesAvailable)
 				{
-					while (auto message = m_messageQueue.pop_front())
-						m_editControl->AppendLine(*message);
+					while (auto message = self.m_messageQueue.pop_front())
+						self.m_editControl->AppendLine(*message);
 				}
 				else
 				{
@@ -91,6 +86,7 @@ export namespace MainApp
 			m_editControl.emplace(
 				UI::EditControlCreateParams{
 					.Title = L"",
+					.Style = UI::EditControlCreateParams::DefaultStyles | Win32::EditControl::Styles::ReadOnly,
 					.X = 25,
 					.Y = 150,
 					.Width = 500,

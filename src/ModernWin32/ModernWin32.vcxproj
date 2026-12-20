@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{45747b95-8c86-4c9d-9999-aade9a907298}</ProjectGuid>
+    <RootNamespace>ModernWin32</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <MSVCPreviewEnabled>true</MSVCPreviewEnabled>
+    <EnableASAN>true</EnableASAN>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <MSVCPreviewEnabled>true</MSVCPreviewEnabled>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <ModuleOutputFile>$(IntDir)%(RelativeDir)</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)%(RelativeDir)</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <BuildStlModules>true</BuildStlModules>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <ModuleOutputFile>$(IntDir)%(RelativeDir)</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)%(RelativeDir)</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <BuildStlModules>true</BuildStlModules>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Apps\Apps.ixx" />
+    <ClCompile Include="Apps\BaseApp.ixx" />
+    <ClCompile Include="Async\Async.ixx" />
+    <ClCompile Include="Async\CriticalSection.ixx" />
+    <ClCompile Include="Async\Events\Event.ixx" />
+    <ClCompile Include="Async\Events\Events.ixx" />
+    <ClCompile Include="Async\Events\EventView.ixx" />
+    <ClCompile Include="Async\Events\ExitEvent.ixx" />
+    <ClCompile Include="Async\Events\SignallableEventMixin.ixx" />
+    <ClCompile Include="Async\Events\SignallableEventView.ixx" />
+    <ClCompile Include="Async\Events\WaitableEventMixin.ixx" />
+    <ClCompile Include="Async\Events\WaitableEventView.ixx" />
+    <ClCompile Include="Async\Functions.ixx" />
+    <ClCompile Include="Async\OverlappedBuffer.ixx" />
+    <ClCompile Include="Async\OverlappedOperation.ixx" />
+    <ClCompile Include="Async\SlimReadWriteLock.ixx" />
+    <ClCompile Include="Async\Threads.ixx" />
+    <ClCompile Include="Async\ThreadSafeQueue.ixx" />
+    <ClCompile Include="Concepts\Concepts.ixx" />
+    <ClCompile Include="Dpi\Dpi.ixx" />
+    <ClCompile Include="Error\Error.ixx" />
+    <ClCompile Include="Error\Functions.ixx" />
+    <ClCompile Include="Error\RuntimeError.ixx" />
+    <ClCompile Include="Error\Win32Error.ixx" />
+    <ClCompile Include="Fonts\Fonts.ixx" />
+    <ClCompile Include="Fonts\SystemFont.ixx" />
+    <ClCompile Include="Ipc\Ipc.ixx" />
+    <ClCompile Include="Ipc\Pipes\Capabilities.ixx" />
+    <ClCompile Include="Ipc\Pipes\Fields.ixx" />
+    <ClCompile Include="Ipc\Pipes\Pipe.ixx" />
+    <ClCompile Include="Ipc\Pipes\PipeBuffer.ixx" />
+    <ClCompile Include="Ipc\Pipes\PipeFactory.ixx" />
+    <ClCompile Include="Ipc\Pipes\Pipes.ixx" />
+    <ClCompile Include="Libs\PlatformShared.ixx" />
+    <ClCompile Include="Libs\Win32.ixx" />
+    <ClCompile Include="Logging\API.ixx" />
+    <ClCompile Include="Logging\LoggerTypes.ixx" />
+    <ClCompile Include="Logging\Logging.ixx" />
+    <ClCompile Include="Logging\SimpleBufferedOutput.ixx" />
+    <ClCompile Include="ModernWin32.ixx" />
+    <ClCompile Include="Raii\Raii.ixx" />
+    <ClCompile Include="Strings\Functions.ixx" />
+    <ClCompile Include="Strings\Strings.ixx" />
+    <ClCompile Include="UI\Common.ixx" />
+    <ClCompile Include="UI\ControlWindow.ixx" />
+    <ClCompile Include="UI\CustomWindow.ixx" />
+    <ClCompile Include="UI\EditControl.ixx" />
+    <ClCompile Include="UI\Messaging.ixx" />
+    <ClCompile Include="UI\Panel.ixx" />
+    <ClCompile Include="UI\TextControl.ixx" />
+    <ClCompile Include="UI\TopLevelWindow.ixx" />
+    <ClCompile Include="UI\UI.ixx" />
+    <ClCompile Include="UI\Window.ixx" />
+    <ClCompile Include="Util\BorrowedHandle.ixx" />
+    <ClCompile Include="Util\BufferedOutput.ixx" />
+    <ClCompile Include="Util\CircularBuffer.ixx" />
+    <ClCompile Include="Util\Duration.ixx" />
+    <ClCompile Include="Util\Functions.ixx" />
+    <ClCompile Include="Util\Math.ixx" />
+    <ClCompile Include="Util\Misc.ixx" />
+    <ClCompile Include="Util\SaturatingArithmetic.ixx" />
+    <ClCompile Include="Util\Util.ixx" />
+    <ClCompile Include="WindowLayout\BasicLayout.ixx" />
+    <ClCompile Include="WindowLayout\Common.ixx" />
+    <ClCompile Include="WindowLayout\Geometry.ixx" />
+    <ClCompile Include="WindowLayout\GridLayout.ixx" />
+    <ClCompile Include="WindowLayout\StackLayout.ixx" />
+    <ClCompile Include="WindowLayout\Types.ixx" />
+    <ClCompile Include="WindowLayout\UniformRowLayout.ixx" />
+    <ClCompile Include="WindowLayout\WindowLayout.ixx" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

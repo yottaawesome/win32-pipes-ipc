@@ -1,16 +1,3 @@
 export module PipeProtocol;
-export import PlatformShared;
-export import Win32;
-export import :Async;
-export import :Concepts;
-export import :Error;
-export import :Fonts;
-export import :Ipc;
-export import :Logging;
+export import ModernWin32;
 export import :MainApp;
-export import :Raii;
-export import :UI;
-export import :Util;
-export import :WindowLayout;
-export import :Dpi;
-export import :Strings;

@@ -1,0 +1,9 @@
+export module ModernWin32:Async;
+export import :Async.Threads;
+export import :Async.CriticalSection;
+export import :Async.Events;
+export import :Async.Functions;
+export import :Async.OverlappedOperation;
+export import :Async.OverlappedBuffer;
+export import :Async.SlimReadWriteLock;
+export import :Async.ThreadSafeQueue;

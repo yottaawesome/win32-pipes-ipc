@@ -1,0 +1,16 @@
+export module ModernWin32;
+export import PlatformShared;
+export import Win32;
+export import :Async;
+export import :BaseApp;
+export import :Concepts;
+export import :Dpi;
+export import :Error;
+export import :Fonts;
+export import :Ipc;
+export import :Logging;
+export import :Raii;
+export import :Strings;
+export import :UI;
+export import :Util;
+export import :WindowLayout;
