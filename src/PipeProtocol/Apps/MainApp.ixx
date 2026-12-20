@@ -30,7 +30,7 @@ export namespace PipeProtocol
 				else if (msg.message == Win32::WindowMessages::LogMessagesAvailable)
 				{
 					while (auto message = self.m_messageQueue.pop_front())
-						self.m_editControl->AppendLine(*message);
+						self.m_logViewer->AppendLine(*message);
 				}
 				else
 				{
@@ -45,35 +45,28 @@ export namespace PipeProtocol
 		void Initialize()
 		{
 			Win32::InitCommonControls();
+
+			auto windowCallbacks = UI::WindowCallbacks{
+				.OnDpiChanged =
+					[this](const Win32::RECT& suggested, unsigned dpi)
+					{
+						auto scaledSystemFont = Fonts::SystemFont{ dpi };
+						m_mainWindow->SetFontOnHierarchy(scaledSystemFont.GetFont());
+						m_systemFont.emplace(std::move(scaledSystemFont));
+						ApplyLayout();
+					},
+				.OnMaximized =
+					[this](unsigned, unsigned) { ApplyLayout(); },
+				.OnRestoreOrResizing =
+					[this](unsigned, unsigned) { ApplyLayout(); }
+			};
 			m_mainWindow.emplace(
-				UI::TopLevelCreateParams{
-					.Title = L"Pipe Protocol",
-					.WindowCallbacks = 
-						UI::Callbacks{
-							.OnDpiChanged = 
-								[this](const Win32::RECT& suggested, unsigned dpi)
-								{
-									auto scaledSystemFont = Fonts::SystemFont{ dpi };
-									m_mainWindow->SetFontOnHierarchy(scaledSystemFont.GetFont());
-									m_systemFont.emplace(std::move(scaledSystemFont));
-									ApplyLayout();
-								},
-							.OnMaximized =
-								[this](unsigned width, unsigned height)
-								{
-									ApplyLayout();
-								},
-							.OnRestoreOrResizing =
-								[this](unsigned width, unsigned height)
-								{
-									ApplyLayout();
-								}
-						}
-				});
+				UI::TopLevelCreateParams{ .Title = L"Pipe Protocol", .WindowCallbacks = std::move(windowCallbacks) });
+
 			m_systemFont.emplace(m_mainWindow->GetDpiForWindow());
 			m_panel.emplace(UI::PanelCreateParams{ .Parent = m_mainWindow->GetHwnd() });
 
-			m_textControl.emplace(
+			m_logCaption.emplace(
 				UI::TextControlCreateParams{
 					.Title = L"Application log",
 					.Style = Win32::WindowStyles::Child | Win32::WindowStyles::Visible,
@@ -83,7 +76,7 @@ export namespace PipeProtocol
 					.Height = 100,
 					.Parent = m_panel->GetHwnd(),
 				});
-			m_editControl.emplace(
+			m_logViewer.emplace(
 				UI::EditControlCreateParams{
 					.Title = L"",
 					.Style = UI::EditControlCreateParams::DefaultStyles | Win32::EditControl::Styles::ReadOnly,
@@ -106,8 +99,8 @@ export namespace PipeProtocol
 
 			ApplyLayout();
 
-			m_editControl->AppendLine(L"Initialised main window!");
-			m_editControl->AppendLine(L"Waiting for pipe thread...");
+			m_logViewer->AppendLine(L"Initialised main window!");
+			m_logViewer->AppendLine(L"Waiting for pipe thread...");
 		}
 
 		auto ApplyLayout() -> void
@@ -125,8 +118,8 @@ export namespace PipeProtocol
 				})
 				.Columns({ WindowLayout::GridTrack::Star(), })
 				.PaddingDip({ .Left = 10, .Top = 10, .Right = 10, .Bottom = 10 })
-				.Add(m_textControl->GetHwnd(), 0, 0)
-				.Add(m_editControl->GetHwnd(), 1, 0)
+				.Add(m_logCaption->GetHwnd(), 0, 0)
+				.Add(m_logViewer->GetHwnd(), 1, 0)
 				.Apply()
 				;
 		}
@@ -136,8 +129,8 @@ export namespace PipeProtocol
 		std::optional<Fonts::SystemFont> m_systemFont;
 		std::optional<UI::TopLevelWindow> m_mainWindow;
 		std::optional<UI::Panel> m_panel;
-		std::optional<UI::TextControl> m_textControl;
-		std::optional<UI::EditControl<true>> m_editControl;
+		std::optional<UI::TextControl> m_logCaption;
+		std::optional<UI::EditControl<true>> m_logViewer;
 		std::optional<PipeThread> m_pipeThread;
 	};
 }

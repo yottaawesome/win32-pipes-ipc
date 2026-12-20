@@ -9,7 +9,7 @@ export namespace UI
 	template<typename T>
 	using EventFn = std::move_only_function<T>;
 
-	struct Callbacks
+	struct WindowCallbacks
 	{
 		EventFn<auto(const Win32::RECT&, unsigned)->void> 
 			OnDpiChanged;
@@ -31,7 +31,7 @@ export namespace UI
 		int Width = 1280;
 		int Height = 720;
 		Win32::HMENU Menu = nullptr;
-		Callbacks WindowCallbacks;
+		WindowCallbacks WindowCallbacks;
 
 		operator WindowCreateParams() const noexcept
 		{
@@ -150,6 +150,6 @@ export namespace UI
 		}
 
 	protected:
-		Callbacks m_callbacks;
+		WindowCallbacks m_callbacks;
 	};
 }
