@@ -171,9 +171,6 @@
     <ClCompile Include="Ipc\Pipes\Capabilities.ixx">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Ipc\Pipes\Fields.ixx">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Ipc\Pipes\Pipe.ixx">
       <Filter>Source Files</Filter>
     </ClCompile>
