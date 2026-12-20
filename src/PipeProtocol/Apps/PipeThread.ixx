@@ -1,9 +1,9 @@
-export module PipeProtocol:MainApp.PipeThread;
+export module PipeProtocol:Apps.PipeThread;
 import std;
 import Win32;
 import ModernWin32;
 
-export namespace MainApp
+export namespace PipeProtocol
 {
 	struct SimpleLogger
 	{

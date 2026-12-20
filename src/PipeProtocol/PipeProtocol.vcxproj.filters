@@ -29,13 +29,13 @@
     <ClCompile Include="PipeProtocol.ixx">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="MainApp\MainApp.ixx">
+    <ClCompile Include="Apps\Apps.ixx">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="MainApp\PipeThread.ixx">
+    <ClCompile Include="Apps\PipeThread.ixx">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="MainApp\PipeProtocolApp.ixx">
+    <ClCompile Include="Apps\MainApp.ixx">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

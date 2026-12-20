@@ -158,9 +158,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="MainApp\MainApp.ixx" />
-    <ClCompile Include="MainApp\PipeProtocolApp.ixx" />
-    <ClCompile Include="MainApp\PipeThread.ixx" />
+    <ClCompile Include="Apps\Apps.ixx" />
+    <ClCompile Include="Apps\MainApp.ixx" />
+    <ClCompile Include="Apps\PipeThread.ixx" />
     <ClCompile Include="PipeProtocol.ixx" />
   </ItemGroup>
   <ItemGroup>

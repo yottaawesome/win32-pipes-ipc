@@ -1,21 +1,21 @@
-export module PipeProtocol:MainApp.PipeProtocolApp;
+export module PipeProtocol:Apps.MainApp;
 import std;
 import Win32;
 import ModernWin32;
-import :MainApp.PipeThread;
+import :Apps.PipeThread;
 
-export namespace MainApp
+export namespace PipeProtocol
 {
-	class PipeProtocolApp : public Apps::BaseApp
+	class MainApp : public Apps::BaseApp
 	{
 	public:
-		PipeProtocolApp()
+		MainApp()
 		{
 			Initialize();
 		}
 
-		PipeProtocolApp(PipeProtocolApp&&) = delete;
-		auto operator=(PipeProtocolApp&&) -> PipeProtocolApp & = delete;
+		MainApp(MainApp&&) = delete;
+		auto operator=(MainApp&&) -> MainApp & = delete;
 
 	public:
 		auto Run(this auto&& self) -> int

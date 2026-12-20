@@ -5,7 +5,7 @@ import Win32;
 auto wWinMain(Win32::HINSTANCE, Win32::HINSTANCE, Win32::LPWSTR, int) -> int
 try
 {
-	return MainApp::PipeProtocolApp{}.Run();
+	return PipeProtocol::MainApp{}.Run();
 }
 catch (const std::exception&)
 {
