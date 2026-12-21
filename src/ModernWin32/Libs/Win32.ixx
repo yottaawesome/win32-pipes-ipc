@@ -8,6 +8,7 @@ module;
 #include <Lmcons.h>
 #include <setupapi.h>
 #include <CommCtrl.h>
+#include <shellapi.h>
 #include <Uxtheme.h> // need to link with UxTheme.lib
 
 #pragma comment(lib, "Comctl32.lib")
@@ -103,6 +104,9 @@ export namespace Win32
 		::FILETIME,
 		::NONCLIENTMETRICSW,
 		::ULONG_PTR,
+		::MessageBoxW,
+		::GetCommandLineW,
+		::CommandLineToArgvW,
 		::PostMessageW,
 		::MulDiv,
 		::SetNamedPipeHandleState,

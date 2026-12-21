@@ -1,4 +1,4 @@
-export module PipeProtocol:Apps.PipeThread;
+export module PipeClient:Apps.PipeThread;
 import std;
 import Win32;
 import ModernWin32;

@@ -25,6 +25,7 @@ export namespace Raii
 	using HwndUniquePtr = IndirectUniquePtr<Win32::HWND, Win32::DestroyWindow>;
 	using FontUniquePtr = IndirectUniquePtr<Win32::HFONT, Win32::DeleteObject>;
 	using Brush = IndirectUniquePtr<Win32::HBRUSH, Win32::DeleteObject>;
+	using LocalAllocUniquePtr = IndirectUniquePtr<void, Win32::LocalFree>;
 }
 
 export namespace Raii

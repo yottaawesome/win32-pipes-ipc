@@ -1,0 +1,136 @@
+export module PipeClient:Apps.MainApp;
+import std;
+import Win32;
+import ModernWin32;
+import :Apps.PipeThread;
+
+export namespace PipeClient
+{
+	class MainApp : public Apps::BaseApp
+	{
+	public:
+		MainApp(std::span<std::wstring_view> args)
+		{
+			Initialize();
+		}
+
+		MainApp(MainApp&&) = delete;
+		auto operator=(MainApp&&) -> MainApp & = delete;
+
+	public:
+		auto Run(this auto&& self) -> int
+		{
+			auto msg = Win32::MSG{};
+			while (auto result = Win32::GetMessageW(&msg, nullptr, 0, 0))
+			{
+				if (result == -1)
+				{
+					throw Error::Win32Error{ Win32::GetLastError(), "Failed to retrieve window message" };
+				}
+				else if (msg.message == Win32::WindowMessages::LogMessagesAvailable)
+				{
+					self.m_logQueue.ForAllAndClear(
+						[&](const std::wstring& entry) { self.m_logViewer->AppendLine(entry); });
+				}
+				else
+				{
+					Win32::TranslateMessage(&msg);
+					Win32::DispatchMessageW(&msg);
+				}
+			}
+			return static_cast<int>(msg.wParam);
+		}
+
+	private:
+		void Initialize()
+		{
+			Win32::InitCommonControls();
+
+			auto windowCallbacks = UI::WindowCallbacks{
+				.OnDpiChanged =
+					[this](const Win32::RECT& suggested, unsigned dpi)
+					{
+						auto scaledSystemFont = Fonts::SystemFont{ dpi };
+						m_mainWindow->SetFontOnHierarchy(scaledSystemFont.GetFont());
+						m_systemFont.emplace(std::move(scaledSystemFont));
+						ApplyLayout();
+					},
+				.OnMaximized =
+					[this](unsigned, unsigned) { ApplyLayout(); },
+				.OnRestoreOrResizing =
+					[this](unsigned, unsigned) { ApplyLayout(); }
+			};
+			m_mainWindow.emplace(
+				UI::TopLevelCreateParams{ .Title = L"Pipe Protocol", .WindowCallbacks = std::move(windowCallbacks) });
+
+			m_systemFont.emplace(m_mainWindow->GetDpiForWindow());
+			m_panel.emplace(UI::PanelCreateParams{ .Parent = m_mainWindow->GetHwnd() });
+
+			m_logCaption.emplace(
+				UI::TextControlCreateParams{
+					.Title = L"Application log",
+					.Style = Win32::WindowStyles::Child | Win32::WindowStyles::Visible,
+					.X = 25,
+					.Y = 25,
+					.Width = 300,
+					.Height = 100,
+					.Parent = m_panel->GetHwnd(),
+				});
+			m_logViewer.emplace(
+				UI::EditControlCreateParams{
+					.Title = L"",
+					.Style = UI::EditControlCreateParams::DefaultStyles | Win32::EditControl::Styles::ReadOnly,
+					.X = 25,
+					.Y = 150,
+					.Width = 500,
+					.Height = 300,
+					.Parent = m_panel->GetHwnd(),
+				});
+
+			m_mainWindow->SetFontOnHierarchy(m_systemFont->GetFont());
+
+			m_pipeThread.emplace(
+				[this](std::wstring entry)
+				{
+					m_logQueue.emplace_back(std::move(entry));
+					Win32::PostMessageW(m_mainWindow->GetHwnd(), Win32::WindowMessages::LogMessagesAvailable, 0, 0);
+				});
+			m_pipeThread->Start();
+
+			ApplyLayout();
+
+			m_logViewer->AppendLine(L"Initialised main window!");
+			m_logViewer->AppendLine(L"Waiting for pipe thread...");
+		}
+
+		auto ApplyLayout() -> void
+		{
+			m_panel->ResizeToParent();
+
+			WindowLayout::GridLayout{ m_panel->GetHwnd(), WindowLayout::Bounds::Client }
+				.Region({
+					.Width = WindowLayout::LayoutLength::Percent(100),
+					.Height = WindowLayout::LayoutLength::Percent(100) })
+				.Rows({
+					WindowLayout::GridTrack::Dip(25), // title
+					WindowLayout::GridTrack::Star(), 
+					//WindowLayout::GridTrack::Dip(25) 
+				})
+				.Columns({ WindowLayout::GridTrack::Star(), })
+				.PaddingDip({ .Left = 10, .Top = 10, .Right = 10, .Bottom = 10 })
+				.Add(m_logCaption->GetHwnd(), 0, 0)
+				.Add(m_logViewer->GetHwnd(), 1, 0)
+				.Apply()
+				;
+		}
+
+	private:
+		Async::ThreadSafeQueue<std::wstring> m_logQueue;
+		std::optional<Fonts::SystemFont> m_systemFont;
+		std::optional<UI::TopLevelWindow> m_mainWindow;
+		std::optional<UI::Panel> m_panel;
+		std::optional<UI::TextControl> m_logCaption;
+		std::optional<UI::EditControl<true>> m_logViewer;
+		std::optional<PipeThread> m_pipeThread;
+	};
+}

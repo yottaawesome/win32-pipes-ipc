@@ -157,7 +157,11 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Apps\Apps.ixx" />
+    <ClCompile Include="Apps\MainApp.ixx" />
+    <ClCompile Include="Apps\PipeThread.ixx" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="PipeClient.ixx" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PipeClient.rc" />
