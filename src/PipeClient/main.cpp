@@ -17,6 +17,7 @@ try
 			return args;
 		}();
 
+	std::from_chars<int>(args.at(1)); // Validate the first argument is a number, but we don't actually use it yet.
 
 	// TODO: not yet implemented, the pipe roundtrip testing is currently done in
 	// PipeProtocol, but will the client-side of it will be moved here eventually.
